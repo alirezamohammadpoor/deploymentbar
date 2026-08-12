@@ -9,19 +9,21 @@ export const metadata: Metadata = {
   title: "Deploymentbar — All your deployments. One glance away.",
   description:
     "Deploymentbar lives in your macOS menu bar. See every Vercel deployment the moment it starts. Monitor progress. Catch failures instantly.",
+  // Card images come from the `opengraph-image` / `twitter-image` file
+  // conventions — do not add `images` here or the tags get duplicated.
   openGraph: {
     title: "Deploymentbar — All your deployments. One glance away.",
     description:
       "A native macOS menu bar app for monitoring Vercel deployments in real-time.",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    siteName: "Deploymentbar",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
     title: "Deploymentbar — All your deployments. One glance away.",
     description:
       "A native macOS menu bar app for monitoring Vercel deployments in real-time.",
-    images: ["/og-image.png"],
   },
 };
 
