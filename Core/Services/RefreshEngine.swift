@@ -212,6 +212,7 @@ final class RefreshEngine {
           status.lastRefresh = now
         }
         status.isStale = isStale
+        if isStale { status.lastFailure = now }
         status.isRefreshing = false
         status.error = error
       }

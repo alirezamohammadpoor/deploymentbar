@@ -5,11 +5,11 @@ import SwiftUI
 final class OnboardingWindowController {
   static let shared = OnboardingWindowController()
 
-  private var window: NSWindow?
+  private(set) var window: NSWindow?
 
   private init() {}
 
-  func show() {
+  func show(step: OnboardingView.Step = .welcome) {
     if let window {
       window.makeKeyAndOrderFront(nil)
       NSApp.activate(ignoringOtherApps: true)
@@ -17,14 +17,15 @@ final class OnboardingWindowController {
     }
 
     let view = OnboardingView(
+      step: step,
       onClose: { [weak self] in self?.close() },
-      openSettings: { OnboardingWindowController.openSettings() }
+      openSettings: { SettingsWindowController.shared.show() }
     )
     let hosting = NSHostingController(rootView: view)
     let window = NSWindow(contentViewController: hosting)
     window.title = "Welcome to Deploymentbar"
     window.styleMask = [.titled, .closable]
-    window.setContentSize(NSSize(width: 480, height: 560))
+    window.setContentSize(NSSize(width: OnboardingView.width, height: OnboardingView.height))
     window.isReleasedWhenClosed = false
     window.center()
     self.window = window
@@ -44,11 +45,5 @@ final class OnboardingWindowController {
   private func close() {
     window?.close()
     window = nil
-  }
-
-  /// Opens the SwiftUI Settings scene from AppKit (macOS 14+).
-  static func openSettings() {
-    NSApp.activate(ignoringOtherApps: true)
-    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
   }
 }

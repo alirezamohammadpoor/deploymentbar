@@ -5,12 +5,15 @@ struct VercelBarApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
   init() {
-    UpdateManager.shared.start()
+    if !SnapshotHarness.isActive {
+      UpdateManager.shared.start()
+    }
   }
 
   var body: some Scene {
+    // Settings live in SettingsWindowController (toolbar tabs); SwiftUI needs one scene.
     Settings {
-      SettingsView()
+      EmptyView()
     }
   }
 }

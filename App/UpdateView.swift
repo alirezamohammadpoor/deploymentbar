@@ -1,6 +1,7 @@
+import NaqshViews
 import SwiftUI
 
-/// Custom update screen (Figma "Update" flow), Vercel-skinned.
+/// Custom update screen (Figma "Update" flow) in Naqsh.
 /// Presentational only — Sparkle still performs the actual download/install.
 struct UpdateView: View {
   let onSeeWhatsNew: () -> Void
@@ -8,27 +9,21 @@ struct UpdateView: View {
   @ObservedObject private var updateManager = UpdateManager.shared
 
   var body: some View {
-    VStack(spacing: Geist.Layout.spacingLG) {
+    VStack(spacing: NaqshSpace.l) {
       Spacer()
       indicator
-      VStack(spacing: Geist.Layout.spacingSM) {
-        Text(title)
-          .font(.system(size: 20, weight: .semibold))
-          .foregroundColor(Geist.Colors.textPrimary)
-        Text(subtitle)
-          .font(.system(size: 13))
-          .foregroundColor(Geist.Colors.textSecondary)
-          .multilineTextAlignment(.center)
+      VStack(spacing: NaqshSpace.xs) {
+        Text(title).naqshText(.title)
+        Text(subtitle).naqshText(.small).multilineTextAlignment(.center)
       }
       actions
       Spacer()
-      Text("v\(appVersion)")
-        .font(Geist.Typography.Settings.helperText)
-        .foregroundColor(Geist.Colors.textTertiary)
+      Text("Version \(appVersion)").naqshText(.meta)
     }
-    .padding(Geist.Layout.spacingXL)
+    .padding(NaqshSpace.xl)
     .frame(width: 560, height: 440)
-    .background(Geist.Colors.backgroundPrimary)
+    .background(NaqshColor.paper)
+    .naqshStyle()
     .onAppear { Task { await updateManager.checkForUpdates() } }
   }
 
@@ -43,10 +38,10 @@ struct UpdateView: View {
       RingSpinner(animated: false)
     case .upToDate:
       Image(systemName: "checkmark.circle.fill")
-        .font(.system(size: 52)).foregroundColor(Geist.Colors.statusReady)
+        .font(.system(size: 40)).foregroundStyle(NaqshStatus.ok.color)
     case .failed:
       Image(systemName: "exclamationmark.triangle.fill")
-        .font(.system(size: 48)).foregroundColor(Geist.Colors.statusWarning)
+        .font(.system(size: 36)).foregroundStyle(NaqshStatus.warning.color)
     }
   }
 
@@ -56,15 +51,15 @@ struct UpdateView: View {
   private var actions: some View {
     switch updateManager.status {
     case .updateInitiated:
-      HStack(spacing: Geist.Layout.spacingSM) {
-        Button("Install Update") { Task { await updateManager.checkForUpdates() } }
-          .buttonStyle(VercelPrimaryButtonStyle())
+      HStack(spacing: NaqshSpace.s) {
         Button("See what's new") { onSeeWhatsNew() }
-          .buttonStyle(VercelSecondaryButtonStyle())
+          .buttonStyle(.naqshBordered)
+        Button("Install Update") { Task { await updateManager.checkForUpdates() } }
+          .buttonStyle(.naqshProminent)
       }
     case .failed:
       Button("Retry") { Task { await updateManager.checkForUpdates() } }
-        .buttonStyle(VercelPrimaryButtonStyle())
+        .buttonStyle(.naqshProminent)
     case .idle, .checking, .upToDate:
       EmptyView()
     }
@@ -96,7 +91,7 @@ struct UpdateView: View {
   }
 }
 
-/// Accent ring; spins continuously when `animated`.
+/// Ink ring; spins continuously when `animated`.
 struct RingSpinner: View {
   var animated: Bool
   @State private var rotate = false
@@ -104,8 +99,8 @@ struct RingSpinner: View {
   var body: some View {
     Circle()
       .trim(from: 0, to: 0.78)
-      .stroke(Geist.Colors.accent, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-      .frame(width: 56, height: 56)
+      .stroke(NaqshColor.ink, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+      .frame(width: 36, height: 36)
       .rotationEffect(.degrees(rotate ? 360 : 0))
       .onAppear {
         guard animated, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }

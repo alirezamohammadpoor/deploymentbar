@@ -1,288 +1,265 @@
-import SwiftUI
 import AppKit
+import NaqshViews
+import SwiftUI
 
+/// Build log for one deployment: header, search and tools, then Geist Mono lines.
 struct BuildLogWindow: View {
-  let deploymentId: String
   let projectName: String
+  let commitSha: String?
   let openURL: (URL) -> Void
 
   @StateObject private var viewModel: BuildLogViewModel
 
-  @State private var searchText: String = ""
-  @State private var showSearch: Bool = false
-  @State private var autoScroll: Bool = true
-  @State private var scrollProxy: ScrollViewProxy? = nil
+  @State private var searchText = ""
+  @State private var currentMatch = 0
+  @State private var autoScroll = true
+  @State private var scrollTarget: LogLine.ID?
 
-  init(deploymentId: String, projectName: String, openURL: @escaping (URL) -> Void) {
-    self.deploymentId = deploymentId
+  init(
+    deploymentId: String,
+    projectName: String,
+    commitSha: String? = nil,
+    openURL: @escaping (URL) -> Void,
+    previewLines: [LogLine]? = nil,
+    initialSearch: String = ""
+  ) {
+    self._searchText = State(initialValue: initialSearch)
     self.projectName = projectName
+    self.commitSha = commitSha
     self.openURL = openURL
-    self._viewModel = StateObject(wrappedValue: BuildLogViewModel(deploymentId: deploymentId))
+    self._viewModel = StateObject(wrappedValue: BuildLogViewModel(deploymentId: deploymentId, previewLines: previewLines))
   }
 
   var body: some View {
-    VStack(spacing: 0) {
-      // Toolbar
-      toolbar
+    VStack(alignment: .leading, spacing: 0) {
+      VStack(alignment: .leading, spacing: NaqshSpace.m) {
+        header
+        toolbar
+      }
+      .padding(NaqshSpace.m)
 
       Divider()
 
-      // Log content
-      if viewModel.isLoading && viewModel.logLines.isEmpty {
-        loadingView
-      } else if let error = viewModel.error {
-        errorView(error)
-      } else if viewModel.logLines.isEmpty {
-        emptyView
-      } else {
-        logContentView
+      Group {
+        if viewModel.isLoading && viewModel.logLines.isEmpty {
+          loadingView
+        } else if let error = viewModel.error {
+          errorView(error)
+        } else if viewModel.logLines.isEmpty {
+          emptyView
+        } else {
+          logContentView
+        }
       }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
-    .frame(minWidth: 400, idealWidth: 600, minHeight: 300, idealHeight: 500)
-    .preferredColorScheme(.dark)
-    .background(Geist.Colors.backgroundPrimary)
-    .task {
-      await viewModel.fetchLogs()
-    }
+    .frame(minWidth: 480, idealWidth: 640, minHeight: 320, idealHeight: 520)
+    .background(NaqshColor.paper)
+    .naqshStyle()
+    .task { await viewModel.fetchLogsIfNeeded() }
   }
 
-  // MARK: - Toolbar
+  // MARK: - Header and toolbar
+
+  private var header: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text(projectName).naqshText(.body)
+      Text(commitSha.map { "Build log · \($0)" } ?? "Build log").naqshText(.meta)
+    }
+  }
 
   private var toolbar: some View {
-    HStack(spacing: 12) {
-      if showSearch {
-        HStack {
-          Image(systemName: "magnifyingglass")
-            .foregroundColor(.secondary)
-          TextField("Search logs...", text: $searchText)
-            .textFieldStyle(.plain)
-            .font(Geist.Typography.branchName)
-          if !searchText.isEmpty {
-            Button {
-              searchText = ""
-            } label: {
-              Image(systemName: "xmark.circle.fill")
-                .foregroundColor(.secondary)
-            }
-            .buttonStyle(.plain)
-          }
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(Geist.Colors.gray200)
-        .cornerRadius(6)
+    HStack(spacing: NaqshSpace.s) {
+      searchField
+
+      if !searchText.isEmpty {
+        Text(matches.isEmpty ? "No results" : "\(currentMatch + 1) of \(matches.count)")
+          .naqshText(.meta)
+          .monospacedDigit()
+          .fixedSize()
       }
 
-      Spacer()
+      Spacer(minLength: NaqshSpace.s)
 
-      // Jump to first error
       if viewModel.hasErrors {
-        Button {
-          jumpToFirstError()
-        } label: {
-          HStack(spacing: 4) {
-            Image(systemName: "exclamationmark.triangle")
-              .font(.system(size: 11))
-            Text("First Error")
-              .font(.system(size: 11))
-          }
+        Button(action: jumpToFirstError) {
+          Label("First Error", systemImage: "exclamationmark.triangle")
         }
-        .buttonStyle(.bordered)
-        .controlSize(.small)
-        .tint(.red)
+        .buttonStyle(.naqshBordered)
       }
 
-      // Auto-scroll toggle
-      Toggle(isOn: $autoScroll) {
-        HStack(spacing: 4) {
-          Image(systemName: "arrow.down.to.line")
-            .font(.system(size: 11))
-          Text("Auto-scroll")
-            .font(.system(size: 11))
-        }
+      Button { autoScroll.toggle() } label: {
+        Label("Auto-scroll", systemImage: "arrow.down.to.line")
       }
-      .toggleStyle(.button)
-      .controlSize(.small)
+      .buttonStyle(NaqshButtonStyle(autoScroll ? .prominent : .bordered))
+      .accessibilityAddTraits(autoScroll ? .isSelected : [])
 
-      // Search toggle
-      Button {
-        showSearch.toggle()
-        if !showSearch {
-          searchText = ""
-        }
-      } label: {
-        Image(systemName: "magnifyingglass")
-          .font(.system(size: 11))
+      IconButton("doc.on.doc", label: "Copy log", action: copyAllLogs)
+      IconButton("arrow.clockwise", label: "Reload log") {
+        Task { await viewModel.fetchLogs() }
       }
-      .buttonStyle(.bordered)
-      .controlSize(.small)
-      .keyboardShortcut("f", modifiers: .command)
-
-      // Copy all
-      Button {
-        copyAllLogs()
-      } label: {
-        HStack(spacing: 4) {
-          Image(systemName: "doc.on.doc")
-            .font(.system(size: 11))
-          Text("Copy All")
-            .font(.system(size: 11))
-        }
-      }
-      .buttonStyle(.bordered)
-      .controlSize(.small)
-
-      // Refresh
-      Button {
-        Task {
-          await viewModel.fetchLogs()
-        }
-      } label: {
-        Image(systemName: "arrow.clockwise")
-          .font(.system(size: 11))
-      }
-      .buttonStyle(.bordered)
-      .controlSize(.small)
-      .disabled(viewModel.isLoading)
+      .naqshDisabled(viewModel.isLoading)
     }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 8)
-    .background(Geist.Colors.backgroundSecondary)
   }
 
-  // MARK: - Log Content
+  private var searchField: some View {
+    HStack(spacing: NaqshSpace.xs) {
+      Image(systemName: "magnifyingglass")
+        .font(.system(size: 11, weight: .semibold))
+        .foregroundStyle(NaqshColor.ink)
+      TextField("Search logs", text: $searchText, prompt: Text("Search logs"))
+        .textFieldStyle(.plain)
+        .font(NaqshType.small.font)
+        .onSubmit(nextMatch)
+      if !searchText.isEmpty {
+        Button { searchText = "" } label: {
+          Image(systemName: "xmark.circle.fill").foregroundStyle(NaqshColor.dim)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Clear search")
+      }
+    }
+    .padding(.horizontal, NaqshSpace.s)
+    .frame(width: 200, height: NaqshSpace.iconButton)
+    .background(Capsule().fill(NaqshColor.well))
+    .onChange(of: searchText) { _, _ in
+      currentMatch = 0
+      scrollToCurrentMatch()
+    }
+  }
+
+  // MARK: - Lines
 
   private var logContentView: some View {
     ScrollViewReader { proxy in
       ScrollView {
         LazyVStack(alignment: .leading, spacing: 0) {
-          ForEach(filteredLogLines) { line in
-            LogLineView(line: line, searchText: searchText)
+          ForEach(viewModel.logLines) { line in
+            LogLineView(line: line, isCurrentMatch: line.id == currentMatchId)
               .id(line.id)
           }
         }
-        .padding(.vertical, 4)
-      }
-      .onAppear {
-        scrollProxy = proxy
+        .padding(.vertical, NaqshSpace.xs)
       }
       .onChange(of: viewModel.logLines.count) { _, _ in
-        if autoScroll, let lastLine = viewModel.logLines.last {
-          withAnimation {
-            proxy.scrollTo(lastLine.id, anchor: .bottom)
-          }
+        if autoScroll, let last = viewModel.logLines.last {
+          proxy.scrollTo(last.id, anchor: .bottom)
         }
+      }
+      .onChange(of: scrollTarget) { _, target in
+        guard let target else { return }
+        withAnimation(NaqshMotion.current) { proxy.scrollTo(target, anchor: .center) }
+        scrollTarget = nil
       }
     }
   }
 
-  private var filteredLogLines: [LogLine] {
-    if searchText.isEmpty {
-      return viewModel.logLines
-    }
+  private var matches: [LogLine] {
+    guard !searchText.isEmpty else { return [] }
     return viewModel.logLines.filter { $0.text.localizedCaseInsensitiveContains(searchText) }
   }
 
+  private var currentMatchId: LogLine.ID? {
+    let matches = matches
+    return matches.indices.contains(currentMatch) ? matches[currentMatch].id : nil
+  }
+
   private var loadingView: some View {
-    VStack(spacing: 12) {
-      ProgressView()
-        .scaleEffect(1.5)
-      Text("Loading build logs...")
-        .font(Geist.Typography.projectName)
-        .foregroundColor(Geist.Colors.textSecondary)
+    VStack(spacing: NaqshSpace.s) {
+      Image(systemName: "ellipsis")
+        .font(.system(size: 14, weight: .semibold))
+        .foregroundStyle(NaqshColor.ink)
+        .symbolEffect(.variableColor.iterative, isActive: true)
+        .accessibilityHidden(true)
+      Text("Loading build logs…").naqshText(.body)
     }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
   private func errorView(_ error: String) -> some View {
-    VStack(spacing: 12) {
-      Image(systemName: "exclamationmark.triangle.fill")
-        .font(.system(size: 32))
-        .foregroundColor(Geist.Colors.statusBuilding)
-      Text(error)
-        .font(Geist.Typography.projectName)
-        .foregroundColor(Geist.Colors.textSecondary)
-        .multilineTextAlignment(.center)
-      Button("Retry") {
-        Task {
-          await viewModel.fetchLogs()
-        }
+    VStack(spacing: NaqshSpace.xs) {
+      HStack(spacing: NaqshSpace.s) {
+        StatusDot(.failed)
+        Text("Failed to load logs").naqshText(.body)
       }
-      .buttonStyle(.bordered)
-      .controlSize(.small)
+      Text(error).naqshText(.small).multilineTextAlignment(.center)
+      Button("Retry") { Task { await viewModel.fetchLogs() } }
+        .buttonStyle(.naqshBordered)
+        .padding(.top, NaqshSpace.s)
     }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .padding(NaqshSpace.l)
   }
 
   private var emptyView: some View {
-    VStack(spacing: 12) {
+    VStack(spacing: NaqshSpace.xs) {
       Image(systemName: "doc.text")
-        .font(.system(size: 32))
-        .foregroundColor(Geist.Colors.textSecondary)
-      Text("No build logs available")
-        .font(Geist.Typography.projectName)
-        .foregroundColor(Geist.Colors.textSecondary)
+        .font(.system(size: 14, weight: .semibold))
+        .foregroundStyle(NaqshColor.ink)
+        .padding(.bottom, NaqshSpace.xs)
+        .accessibilityHidden(true)
+      Text("No build logs available").naqshText(.body)
+      Text("This deployment was promoted, not built.").naqshText(.small)
     }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
   // MARK: - Actions
 
+  private func nextMatch() {
+    guard !matches.isEmpty else { return }
+    currentMatch = (currentMatch + 1) % matches.count
+    scrollToCurrentMatch()
+  }
+
+  private func scrollToCurrentMatch() {
+    if let id = currentMatchId {
+      autoScroll = false
+      scrollTarget = id
+    }
+  }
+
   private func jumpToFirstError() {
     if let firstError = viewModel.logLines.first(where: { $0.isError }) {
-      withAnimation {
-        scrollProxy?.scrollTo(firstError.id, anchor: .center)
-      }
+      autoScroll = false
+      scrollTarget = firstError.id
     }
   }
 
   private func copyAllLogs() {
-    let text = viewModel.logLines.map { $0.text }.joined(separator: "\n")
+    let text = viewModel.logLines.map(\.text).joined(separator: "\n")
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(text, forType: .string)
   }
 }
 
-// MARK: - Log Line View
+// MARK: - Log line
 
+/// Line number at 0.45 ink, text in ink, a 2 pt red bar on errors, a well on the current hit.
 struct LogLineView: View {
   let line: LogLine
-  let searchText: String
+  let isCurrentMatch: Bool
 
   var body: some View {
-    HStack(alignment: .top, spacing: 0) {
-      // Line number gutter
+    HStack(alignment: .firstTextBaseline, spacing: 0) {
       Text("\(line.lineNumber)")
-        .font(Geist.Typography.branchName)
-        .foregroundColor(Geist.Colors.gray600)
+        .foregroundStyle(NaqshColor.ink)
+        .opacity(NaqshColor.disabledOpacity)
         .frame(width: 40, alignment: .trailing)
-        .padding(.trailing, 8)
-
-      // Log text
-      Text(attributedText)
-        .font(Geist.Typography.branchName)
-        .foregroundColor(line.isError ? Geist.Colors.statusError : Geist.Colors.textPrimary)
+        .padding(.trailing, NaqshSpace.m)
+      Text(line.text)
+        .foregroundStyle(NaqshColor.ink)
         .textSelection(.enabled)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
-    .padding(.horizontal, 8)
-    .padding(.vertical, 2)
-    .background(line.isError ? Color.red.opacity(0.15) : Color.clear)
-  }
-
-  private var attributedText: AttributedString {
-    var text = AttributedString(line.text)
-
-    // Highlight search matches
-    if !searchText.isEmpty {
-      var searchRange = text.startIndex..<text.endIndex
-      while let range = text[searchRange].range(of: searchText, options: .caseInsensitive) {
-        text[range].backgroundColor = .yellow
-        text[range].foregroundColor = .black
-        searchRange = range.upperBound..<text.endIndex
+    .font(NaqshFont.mono(11))
+    .padding(.vertical, 1)
+    .padding(.trailing, NaqshSpace.m)
+    .background(isCurrentMatch ? NaqshColor.well : .clear)
+    .overlay(alignment: .leading) {
+      if line.isError {
+        Rectangle().fill(NaqshStatus.failed.color).frame(width: 2)
       }
     }
-
-    return text
+    .accessibilityElement(children: .combine)
+    .accessibilityLabel(line.isError ? "Error, line \(line.lineNumber): \(line.text)" : "Line \(line.lineNumber): \(line.text)")
   }
 }
 
@@ -293,25 +270,34 @@ final class BuildLogViewModel: ObservableObject {
   let deploymentId: String
 
   @Published var logLines: [LogLine] = []
-  @Published var isLoading: Bool = false
+  @Published var isLoading = false
   @Published var error: String?
+
+  private let isPreview: Bool
 
   var hasErrors: Bool {
     logLines.contains { $0.isError }
   }
 
-  init(deploymentId: String) {
+  init(deploymentId: String, previewLines: [LogLine]? = nil) {
     self.deploymentId = deploymentId
+    self.isPreview = previewLines != nil
+    self.logLines = previewLines ?? []
+  }
+
+  func fetchLogsIfNeeded() async {
+    guard !isPreview else { return }
+    await fetchLogs()
   }
 
   func fetchLogs() async {
+    guard !isPreview else { return }
     isLoading = true
     error = nil
 
     do {
       let (client, teamId) = try APIClientFactory.create()
-      let logs = try await client.fetchDeploymentEvents(deploymentId: deploymentId, teamId: teamId)
-      logLines = logs
+      logLines = try await client.fetchDeploymentEvents(deploymentId: deploymentId, teamId: teamId)
       isLoading = false
     } catch let apiError as APIError {
       error = apiError.userMessage

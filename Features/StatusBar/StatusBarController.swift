@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import NaqshViews
 import SwiftUI
 
 @MainActor
@@ -20,6 +21,19 @@ final class StatusBarController: NSObject {
   private var latestDeploymentDate: Date?
   private var isStale: Bool = false
   private var staleTimer: Timer?
+
+  private static let pulseStep: TimeInterval = 0.4
+  private static let pulseInterval: TimeInterval = 0.6
+
+  /// Menu bar tint for a recent deploy: the Naqsh state colours.
+  static func iconColor(for state: DeploymentState?) -> NSColor? {
+    switch state {
+    case .ready: return .systemGreen
+    case .building, .queued: return .systemOrange
+    case .error: return .systemRed
+    case .canceled, nil: return nil
+    }
+  }
 
   // Pulse animation state
   private var pulseTimer: Timer?
@@ -137,8 +151,9 @@ final class StatusBarController: NSObject {
       refreshNow: { [weak self] in
         self?.refreshEngine?.triggerImmediateRefresh()
       },
-      signOut: { [weak self] in
-        self?.authSession?.signOut()
+      openSettings: { [weak self] in
+        self?.popover.performClose(nil)
+        SettingsWindowController.shared.show()
       }
     )
     let hostingController = NSHostingController(rootView: menuView)
@@ -249,8 +264,7 @@ final class StatusBarController: NSObject {
   }
 
   @objc private func menuOpenSettings() {
-    NSApp.activate(ignoringOtherApps: true)
-    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+    SettingsWindowController.shared.show()
   }
 
   @objc private func menuCheckForUpdates() {
@@ -306,7 +320,7 @@ final class StatusBarController: NSObject {
 
     button.toolTip = isStale ? "Last refresh failed" : "Deploymentbar"
 
-    if isRecent, let tintColor = Geist.Colors.StatusBarIcon.color(for: latestDeploymentState) {
+    if isRecent, let tintColor = Self.iconColor(for: latestDeploymentState) {
       button.image = tintedIcon(color: tintColor)
       button.image?.isTemplate = false
     } else {
@@ -342,7 +356,7 @@ final class StatusBarController: NSObject {
     guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
     isPulseHigh = true
     pulseTimer = Timer.scheduledTimer(
-      withTimeInterval: Geist.Motion.statusBarPulseInterval,
+      withTimeInterval: Self.pulseInterval,
       repeats: true
     ) { [weak self] _ in
       DispatchQueue.main.async {
@@ -357,7 +371,7 @@ final class StatusBarController: NSObject {
     isPulseHigh = true
     if let button = statusItem.button {
       NSAnimationContext.runAnimationGroup { context in
-        context.duration = Geist.Motion.statusBarPulseStep / 2
+        context.duration = Self.pulseStep / 2
         button.animator().alphaValue = 1.0
       }
     }
@@ -367,7 +381,7 @@ final class StatusBarController: NSObject {
     isPulseHigh.toggle()
     guard let button = statusItem.button else { return }
     NSAnimationContext.runAnimationGroup { context in
-      context.duration = Geist.Motion.statusBarPulseStep
+      context.duration = Self.pulseStep
       button.animator().alphaValue = isPulseHigh ? 1.0 : 0.4
     }
   }

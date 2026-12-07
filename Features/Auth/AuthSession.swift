@@ -45,7 +45,29 @@ final class AuthSession: ObservableObject {
     let hasPAT = credentialStore.loadPersonalToken() != nil
     DebugLog.write("loadInitialStatus: hasPAT=\(hasPAT)")
     status = hasPAT ? .signedIn : .signedOut
+    if hasPAT { loadAccountName() }
   }
+
+  /// Fills `connectedAs` for a token saved in an earlier run. Read-only: a failure leaves the
+  /// session alone (the refresh engine already handles a revoked token).
+  private func loadAccountName() {
+    guard let token = credentialStore.loadPersonalToken() else { return }
+    let client = clientFactory(token)
+    Task {
+      if let user = try? await client.fetchCurrentUser(), status == .signedIn {
+        connectedAs = user
+      }
+    }
+  }
+
+  #if DEBUG
+  /// Screenshot harness only: shows a signed-in or signed-out session without touching Keychain.
+  func setPreviewState(_ status: Status, connectedAs: String?) {
+    didLoadInitialStatus = true
+    self.status = status
+    self.connectedAs = connectedAs
+  }
+  #endif
 
   /// Validates a personal access token against the Vercel API, then persists it.
   /// On success, status becomes `.signedIn` and `connectedAs` holds the account

@@ -7,12 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00BDC4366C009870906D436C /* ProjectFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A111B06747AA9A2D8177780 /* ProjectFilterView.swift */; };
 		02EE945F8AD3C54D38AF3AD3 /* AppInstanceLockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FA1EF317C800D73883DFC2C /* AppInstanceLockTests.swift */; };
 		0772F64111ECA1BEB2032592 /* UpdateWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E25965ED002B12856B5D07 /* UpdateWindowController.swift */; };
 		0948FC1E1A5D31A7E5814A0B /* UpdateManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA25B7F69338FC98CB43D72 /* UpdateManagerTests.swift */; };
 		0B59A8007C2E8A68599E94C7 /* GeistMono-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 03EA8E9080DCE69ACCDF43C0 /* GeistMono-SemiBold.otf */; };
-		0E6A2B9A44423C54FEDF8D54 /* VercelComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BFE07D66844D06F20AD581D /* VercelComponents.swift */; };
 		0E7DE6B10CD24F2DF574267C /* APIClientFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5C9F521E1E3EFE9DE6A210A /* APIClientFactory.swift */; };
 		0F751B2B507DE1ADFB373F00 /* CheckRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00AE7A12AEA21D4DD155D73 /* CheckRun.swift */; };
 		125F140EE36EA9E53D95175D /* BrowserOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21E89679C5915C2E0733CDB /* BrowserOption.swift */; };
@@ -26,6 +24,7 @@
 		28FFBAFE26AA53391BE58F8A /* RelativeTimeFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E7E6D377E1EEA08D1D6076F /* RelativeTimeFormatter.swift */; };
 		2C50DD7D1451E653E3945B2F /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = C56084FE06760F92438F2644 /* Sparkle */; };
 		3381AB472014A5414B80B0FC /* AppInstanceLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCE0A8CF4A8E3CC3B24E4BC3 /* AppInstanceLock.swift */; };
+		34BBB664044F15645B2052CB /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A40FEE171D6159A4D2C1BF4 /* SettingsWindowController.swift */; };
 		3A6B7091FB0380864D46D0DF /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B6ABBDE02520467CD38DCD /* SettingsStore.swift */; };
 		3BCDBB31CD239DA53E3DCE04 /* VercelAPIClientImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128B13E91A3709E676BFE3A3 /* VercelAPIClientImpl.swift */; };
 		3E5BE60357FFF8138D759C46 /* Geist-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5B1455D4232CA5446EFC966 /* Geist-SemiBold.otf */; };
@@ -34,7 +33,6 @@
 		449BD17FEAECAA1BC4C144C0 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 725EBFC38DB145A0952DF2BA /* NetworkMonitor.swift */; };
 		4589E8CE1061806D05D7AD0D /* Geist-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = DEA0DBA60EAB828D882EFBB1 /* Geist-Regular.otf */; };
 		4A28E95EF9E04798570463FE /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8733EA8F63C7DF65A4F74C2 /* StatusBarController.swift */; };
-		4D094DAA237C835AF5D6C35E /* PersonalTokenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3938D74ABD8BE1F727CF33 /* PersonalTokenView.swift */; };
 		4D0CB70D8AA3AED59CB6779C /* AppDelegateIconTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0756C146201ACD213BB2EA6 /* AppDelegateIconTests.swift */; };
 		52288D7857E8769DCFDA837B /* AppInstanceChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7EFCE5A4BC80199BB0B660 /* AppInstanceChecker.swift */; };
 		5286ECF071471E1ACA5C89E1 /* DebugLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22092C7C9441DE4FCCCAEDCF /* DebugLog.swift */; };
@@ -42,16 +40,20 @@
 		5A2E38CA910D06F9FC6A3FDC /* SparkleUpdateServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93366F3648C5897F42A05FD3 /* SparkleUpdateServiceTests.swift */; };
 		5B9E628040C67B4B41B76F70 /* UpdateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C67322EC7AACECE4A9FE3424 /* UpdateView.swift */; };
 		5F0DD48F38280E6E807BA236 /* SparkleUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A2EFC99E9476C304BB4422 /* SparkleUpdateService.swift */; };
-		60DA88A378D9D90256DBB53D /* GeistLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EBA24A38D2857A665795554 /* GeistLayoutTests.swift */; };
+		660E4E2BD975355C707299C3 /* PopUpMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C1885789662C7DED5D9DA7E /* PopUpMenu.swift */; };
 		68C7031842A9AACAC3D6093B /* SkeletonRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5608BA4BDFD4AA2B264617AA /* SkeletonRowView.swift */; };
 		6A53CC76C7C6125A50A9949D /* ErrorPromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC9159B48B571DA1DBB93379 /* ErrorPromptBuilder.swift */; };
 		6D136125C55E4D6A94638486 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 827DAA3659BC9B3DB7EEFC89 /* Localizable.strings */; };
 		6D3867F2C3839A54E8811329 /* RefreshStatusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA38A045D7A14692EB0E4B4 /* RefreshStatusStore.swift */; };
 		6F0C058B18430A68669D3FBA /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C74D44649339F8B2D758C69 /* NotificationManager.swift */; };
+		70A6D8A810EBDE6962A17080 /* NaqshViews in Frameworks */ = {isa = PBXBuildFile; productRef = 0AAA15E695EC9014A49D84FF /* NaqshViews */; };
 		712D425D87298BA4436D56DB /* DebugLogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86955F9C3547E86AEBDC716D /* DebugLogTests.swift */; };
 		763CF1A318C93534FE50B30C /* StatusBarControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06CECD6CA0683A7F18BD08D /* StatusBarControllerTests.swift */; };
+		7B47111E0F7982497AE07C08 /* SnapshotHarness.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3F785C0A5623108650BF1D0 /* SnapshotHarness.swift */; };
+		7E785C073F81979C8F7A087E /* SettingsTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F139D6FC2A60468D4978FFD /* SettingsTabs.swift */; };
 		7F75D647E4B4500FE9FD764A /* Geist-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0B8B4A447FCA15B1C5D1F6AC /* Geist-Medium.otf */; };
 		7F95418D6985ADB0D7C51DB3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D06D8686A3E00B125D8A82D2 /* AppDelegate.swift */; };
+		87F59096F91BB77053D59EC6 /* GitHubAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00F3042164A2D3FD7ED85BE3 /* GitHubAccount.swift */; };
 		9257299009A49D4C3F5B3AA5 /* NotificationHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0ADD84E0FF0D08B9AB51EC /* NotificationHistoryStore.swift */; };
 		9416FF69C87E9D8F69FA3E78 /* VercelEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D811C25E71FE8B0AA37B64 /* VercelEndpoints.swift */; };
 		9429A40854B407A39ABA1202 /* GeistMono-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9B2AC2C236EB048BBA5DB704 /* GeistMono-Regular.otf */; };
@@ -59,7 +61,6 @@
 		9C390D1109BA034C847A4C89 /* AppInstanceCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9665DD5EF7FBA996E8AA0C5B /* AppInstanceCoordinatorTests.swift */; };
 		9DCB3ED52E3A5B2B8EB73EA7 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 8E4CDB29C228D982FA6A5B8F /* AppIcon.icns */; };
 		A37D16D7A2D672FD8CEE88D0 /* Geist-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 25DA6EDA62F478CC5A2883A3 /* Geist-Bold.otf */; };
-		A8231932A59DE6F683B675ED /* GeistColorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CD1905069B21140FFAE590 /* GeistColorTests.swift */; };
 		AF0BD596F35E0BAE420B67C3 /* LogLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229DC62ADDAB8F632AD0FC4 /* LogLine.swift */; };
 		B2C053B994321F2336C82E33 /* RefreshEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0498B38099C57B81B87234 /* RefreshEngine.swift */; };
 		B7CA2E8942FAD429F9C07D7D /* BuildLogWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDBB4FD3633F11756405EA82 /* BuildLogWindow.swift */; };
@@ -68,7 +69,6 @@
 		BD26F1CF7E035C0DCAEA5DE9 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B34ECDB04E3B547BF14DB81 /* ProjectStore.swift */; };
 		BE7DEAE986A089F762CD6F80 /* UpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A34F82BB7DB8ADB87334A7 /* UpdateManager.swift */; };
 		C05CF730B864CD89A9A5CFD4 /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D23F0D2F6ED1E675C469327 /* Project.swift */; };
-		C396FD6973B5578FB255F347 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2059CB0908FBF2598B74EDB6 /* SettingsView.swift */; };
 		C45D090556521BAED2E21CA4 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4358CC9248F52D2385D12C85 /* APIError.swift */; };
 		C8683A1CBF77F42774C7DC51 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E07BEF8548B69411BB8A99A5 /* OnboardingView.swift */; };
 		CF7DEE83E2DE4606E324D57F /* StatusBarMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284B022542CC1D3EC5F3327D /* StatusBarMenu.swift */; };
@@ -76,10 +76,8 @@
 		D153EA9866E052C3EE0EAA72 /* Deployment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42C6C72472FF271E4BED36E9 /* Deployment.swift */; };
 		DB7222F279BAE14F6C57BE77 /* VercelBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D9DF0A5BA572AA0D3AB120 /* VercelBarApp.swift */; };
 		DBF9384703FF069DAEA2E013 /* KeychainWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20CF436D58E6113D6762394 /* KeychainWrapper.swift */; };
-		DC4330F1EA9D3CF7D44D6FA5 /* GitHubTokenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57C974479504C9177B9B1F9 /* GitHubTokenView.swift */; };
 		DD16BA4E94069B29D9219449 /* AppInstanceCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F253450B9273185D7B38168 /* AppInstanceCheckerTests.swift */; };
 		E37DC6CA1F937796EA9B88A1 /* ErrorPromptBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2419A6C214D2D658CD16897D /* ErrorPromptBuilderTests.swift */; };
-		E49E77E259C7D7596C651F5E /* Geist.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD53DDD6F408880191F32065 /* Geist.swift */; };
 		F1004A724903A12DC33C2706 /* DeploymentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C98C31D628F9124DE94E6764 /* DeploymentStore.swift */; };
 		FA04BC00EBCCD29A146FD757 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54213CC155F278206F7E1001 /* Assets.xcassets */; };
 		FD0F0AD11E15169BC9BC6908 /* JSONDecoder+Vercel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901B11A916D5FAFC0F3D02CA /* JSONDecoder+Vercel.swift */; };
@@ -96,12 +94,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		00F3042164A2D3FD7ED85BE3 /* GitHubAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAccount.swift; sourceTree = "<group>"; };
 		03EA8E9080DCE69ACCDF43C0 /* GeistMono-SemiBold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-SemiBold.otf"; sourceTree = "<group>"; };
-		0A111B06747AA9A2D8177780 /* ProjectFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectFilterView.swift; sourceTree = "<group>"; };
 		0B8B4A447FCA15B1C5D1F6AC /* Geist-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geist-Medium.otf"; sourceTree = "<group>"; };
 		128B13E91A3709E676BFE3A3 /* VercelAPIClientImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VercelAPIClientImpl.swift; sourceTree = "<group>"; };
 		17D9DF0A5BA572AA0D3AB120 /* VercelBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VercelBarApp.swift; sourceTree = "<group>"; };
-		2059CB0908FBF2598B74EDB6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		22092C7C9441DE4FCCCAEDCF /* DebugLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLog.swift; sourceTree = "<group>"; };
 		2419A6C214D2D658CD16897D /* ErrorPromptBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorPromptBuilderTests.swift; sourceTree = "<group>"; };
 		25DA6EDA62F478CC5A2883A3 /* Geist-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Geist-Bold.otf"; sourceTree = "<group>"; };
@@ -118,16 +115,18 @@
 		5608BA4BDFD4AA2B264617AA /* SkeletonRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkeletonRowView.swift; sourceTree = "<group>"; };
 		5D0498B38099C57B81B87234 /* RefreshEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshEngine.swift; sourceTree = "<group>"; };
 		6B87ABDB628BB31016796190 /* VercelBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VercelBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C1885789662C7DED5D9DA7E /* PopUpMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopUpMenu.swift; sourceTree = "<group>"; };
 		6D62BBC1D044771B370566A9 /* VercelAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VercelAPIClient.swift; sourceTree = "<group>"; };
+		6F139D6FC2A60468D4978FFD /* SettingsTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabs.swift; sourceTree = "<group>"; };
 		725EBFC38DB145A0952DF2BA /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
 		76D624C1F2F5097A4423F903 /* GeistMono-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-Bold.otf"; sourceTree = "<group>"; };
 		7D23F0D2F6ED1E675C469327 /* Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Project.swift; sourceTree = "<group>"; };
-		7EBA24A38D2857A665795554 /* GeistLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeistLayoutTests.swift; sourceTree = "<group>"; };
 		80353831B8A468FF5BDB798B /* AppInstanceCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInstanceCoordinator.swift; sourceTree = "<group>"; };
 		827DAA3659BC9B3DB7EEFC89 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
 		858A57344C72FDF789217A19 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		8691E7898183191AC14EA0F4 /* BrowserLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserLauncher.swift; sourceTree = "<group>"; };
 		86955F9C3547E86AEBDC716D /* DebugLogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLogTests.swift; sourceTree = "<group>"; };
+		8740FA5285DC0AC405D2D6BB /* naqsh */ = {isa = PBXFileReference; lastKnownFileType = folder; name = naqsh; path = ../naqsh; sourceTree = SOURCE_ROOT; };
 		877E9B1658821600DD874233 /* AuthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSession.swift; sourceTree = "<group>"; };
 		89A2EFC99E9476C304BB4422 /* SparkleUpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkleUpdateService.swift; sourceTree = "<group>"; };
 		8E4CDB29C228D982FA6A5B8F /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
@@ -137,8 +136,8 @@
 		93366F3648C5897F42A05FD3 /* SparkleUpdateServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkleUpdateServiceTests.swift; sourceTree = "<group>"; };
 		9665DD5EF7FBA996E8AA0C5B /* AppInstanceCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInstanceCoordinatorTests.swift; sourceTree = "<group>"; };
 		9A37A799DA4EE5AFA228FAC8 /* DeploymentRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeploymentRowView.swift; sourceTree = "<group>"; };
+		9A40FEE171D6159A4D2C1BF4 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
 		9B2AC2C236EB048BBA5DB704 /* GeistMono-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-Regular.otf"; sourceTree = "<group>"; };
-		9BFE07D66844D06F20AD581D /* VercelComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VercelComponents.swift; sourceTree = "<group>"; };
 		A06CECD6CA0683A7F18BD08D /* StatusBarControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarControllerTests.swift; sourceTree = "<group>"; };
 		A0814DA98F46D7F680A0F3E8 /* VercelBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VercelBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0B6ABBDE02520467CD38DCD /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
@@ -148,12 +147,10 @@
 		B4094CDDBC2EA3628B60665B /* RefreshStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshStatus.swift; sourceTree = "<group>"; };
 		B4A34F82BB7DB8ADB87334A7 /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
 		B9C06105CE8EA488F590157B /* BuildLogWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildLogWindowController.swift; sourceTree = "<group>"; };
-		BB3938D74ABD8BE1F727CF33 /* PersonalTokenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalTokenView.swift; sourceTree = "<group>"; };
 		BDBB4FD3633F11756405EA82 /* BuildLogWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildLogWindow.swift; sourceTree = "<group>"; };
 		BEA38A045D7A14692EB0E4B4 /* RefreshStatusStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshStatusStore.swift; sourceTree = "<group>"; };
 		C20CF436D58E6113D6762394 /* KeychainWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainWrapper.swift; sourceTree = "<group>"; };
 		C67322EC7AACECE4A9FE3424 /* UpdateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateView.swift; sourceTree = "<group>"; };
-		C7CD1905069B21140FFAE590 /* GeistColorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeistColorTests.swift; sourceTree = "<group>"; };
 		C8107F52C1BFD541EBE01BDF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C8E25965ED002B12856B5D07 /* UpdateWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateWindowController.swift; sourceTree = "<group>"; };
 		C98C31D628F9124DE94E6764 /* DeploymentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeploymentStore.swift; sourceTree = "<group>"; };
@@ -170,11 +167,10 @@
 		E022135980331EBC57E61C90 /* CIStepTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CIStepTests.swift; sourceTree = "<group>"; };
 		E07BEF8548B69411BB8A99A5 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		E21E89679C5915C2E0733CDB /* BrowserOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserOption.swift; sourceTree = "<group>"; };
-		E57C974479504C9177B9B1F9 /* GitHubTokenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubTokenView.swift; sourceTree = "<group>"; };
+		E3F785C0A5623108650BF1D0 /* SnapshotHarness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotHarness.swift; sourceTree = "<group>"; };
 		E8733EA8F63C7DF65A4F74C2 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		EB5B0A45A0A7A85547966491 /* OnboardingWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWindowController.swift; sourceTree = "<group>"; };
 		ED7EFCE5A4BC80199BB0B660 /* AppInstanceChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInstanceChecker.swift; sourceTree = "<group>"; };
-		FD53DDD6F408880191F32065 /* Geist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geist.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -183,6 +179,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2C50DD7D1451E653E3945B2F /* Sparkle in Frameworks */,
+				70A6D8A810EBDE6962A17080 /* NaqshViews in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -192,11 +189,10 @@
 		050CAC5457FE9B5DAD912D87 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				E57C974479504C9177B9B1F9 /* GitHubTokenView.swift */,
-				BB3938D74ABD8BE1F727CF33 /* PersonalTokenView.swift */,
-				0A111B06747AA9A2D8177780 /* ProjectFilterView.swift */,
-				2059CB0908FBF2598B74EDB6 /* SettingsView.swift */,
-				9BFE07D66844D06F20AD581D /* VercelComponents.swift */,
+				00F3042164A2D3FD7ED85BE3 /* GitHubAccount.swift */,
+				6C1885789662C7DED5D9DA7E /* PopUpMenu.swift */,
+				6F139D6FC2A60468D4978FFD /* SettingsTabs.swift */,
+				9A40FEE171D6159A4D2C1BF4 /* SettingsWindowController.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -233,11 +229,20 @@
 			path = StatusBar;
 			sourceTree = "<group>";
 		};
+		385DB75B9455AC7F239320C4 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8740FA5285DC0AC405D2D6BB /* naqsh */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
 		40D3F92F8C7174B190CEAC79 /* App */ = {
 			isa = PBXGroup;
 			children = (
 				D06D8686A3E00B125D8A82D2 /* AppDelegate.swift */,
 				C8107F52C1BFD541EBE01BDF /* Info.plist */,
+				E3F785C0A5623108650BF1D0 /* SnapshotHarness.swift */,
 				89A2EFC99E9476C304BB4422 /* SparkleUpdateService.swift */,
 				B4A34F82BB7DB8ADB87334A7 /* UpdateManager.swift */,
 				C67322EC7AACECE4A9FE3424 /* UpdateView.swift */,
@@ -296,8 +301,6 @@
 				4A96C28651EA3A1D0B9FDF73 /* CredentialStoreTests.swift */,
 				86955F9C3547E86AEBDC716D /* DebugLogTests.swift */,
 				2419A6C214D2D658CD16897D /* ErrorPromptBuilderTests.swift */,
-				C7CD1905069B21140FFAE590 /* GeistColorTests.swift */,
-				7EBA24A38D2857A665795554 /* GeistLayoutTests.swift */,
 				93366F3648C5897F42A05FD3 /* SparkleUpdateServiceTests.swift */,
 				A06CECD6CA0683A7F18BD08D /* StatusBarControllerTests.swift */,
 				AAA25B7F69338FC98CB43D72 /* UpdateManagerTests.swift */,
@@ -377,6 +380,7 @@
 				69E17C3B6D511BE398435B41 /* Config */,
 				4F6401752982023170F0615D /* Core */,
 				59F99FEFB8D36D2930691471 /* Features */,
+				385DB75B9455AC7F239320C4 /* Packages */,
 				8C4A8A87197877C4B09B77CD /* Resources */,
 				7272A1A72C0391A8D5C64D63 /* Tests */,
 				93AD1F44453B0CA72C6196EE /* Products */,
@@ -403,7 +407,6 @@
 			children = (
 				22092C7C9441DE4FCCCAEDCF /* DebugLog.swift */,
 				DC9159B48B571DA1DBB93379 /* ErrorPromptBuilder.swift */,
-				FD53DDD6F408880191F32065 /* Geist.swift */,
 				C20CF436D58E6113D6762394 /* KeychainWrapper.swift */,
 				2E7E6D377E1EEA08D1D6076F /* RelativeTimeFormatter.swift */,
 			);
@@ -447,6 +450,7 @@
 			name = VercelBar;
 			packageProductDependencies = (
 				C56084FE06760F92438F2644 /* Sparkle */,
+				0AAA15E695EC9014A49D84FF /* NaqshViews */,
 			);
 			productName = VercelBar;
 			productReference = A0814DA98F46D7F680A0F3E8 /* VercelBar.app */;
@@ -478,6 +482,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				F0635249508C13F1A1A946AD /* XCRemoteSwiftPackageReference "Sparkle" */,
+				515A62D32E8256164CCE49E0 /* XCLocalSwiftPackageReference "../naqsh" */,
 			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
@@ -555,8 +560,7 @@
 				1C98A3873E036909D59D1C05 /* DeploymentRowView.swift in Sources */,
 				F1004A724903A12DC33C2706 /* DeploymentStore.swift in Sources */,
 				6A53CC76C7C6125A50A9949D /* ErrorPromptBuilder.swift in Sources */,
-				E49E77E259C7D7596C651F5E /* Geist.swift in Sources */,
-				DC4330F1EA9D3CF7D44D6FA5 /* GitHubTokenView.swift in Sources */,
+				87F59096F91BB77053D59EC6 /* GitHubAccount.swift in Sources */,
 				FD0F0AD11E15169BC9BC6908 /* JSONDecoder+Vercel.swift in Sources */,
 				DBF9384703FF069DAEA2E013 /* KeychainWrapper.swift in Sources */,
 				547AA3E69B941C24A87B3AFE /* LaunchAtLoginManager.swift in Sources */,
@@ -566,17 +570,18 @@
 				6F0C058B18430A68669D3FBA /* NotificationManager.swift in Sources */,
 				C8683A1CBF77F42774C7DC51 /* OnboardingView.swift in Sources */,
 				D0D7C080AED4B1ED1365F3B4 /* OnboardingWindowController.swift in Sources */,
-				4D094DAA237C835AF5D6C35E /* PersonalTokenView.swift in Sources */,
+				660E4E2BD975355C707299C3 /* PopUpMenu.swift in Sources */,
 				C05CF730B864CD89A9A5CFD4 /* Project.swift in Sources */,
-				00BDC4366C009870906D436C /* ProjectFilterView.swift in Sources */,
 				BD26F1CF7E035C0DCAEA5DE9 /* ProjectStore.swift in Sources */,
 				B2C053B994321F2336C82E33 /* RefreshEngine.swift in Sources */,
 				1A7DD2FA0D8070B61C70CE6A /* RefreshStatus.swift in Sources */,
 				6D3867F2C3839A54E8811329 /* RefreshStatusStore.swift in Sources */,
 				28FFBAFE26AA53391BE58F8A /* RelativeTimeFormatter.swift in Sources */,
 				3A6B7091FB0380864D46D0DF /* SettingsStore.swift in Sources */,
-				C396FD6973B5578FB255F347 /* SettingsView.swift in Sources */,
+				7E785C073F81979C8F7A087E /* SettingsTabs.swift in Sources */,
+				34BBB664044F15645B2052CB /* SettingsWindowController.swift in Sources */,
 				68C7031842A9AACAC3D6093B /* SkeletonRowView.swift in Sources */,
+				7B47111E0F7982497AE07C08 /* SnapshotHarness.swift in Sources */,
 				5F0DD48F38280E6E807BA236 /* SparkleUpdateService.swift in Sources */,
 				4A28E95EF9E04798570463FE /* StatusBarController.swift in Sources */,
 				CF7DEE83E2DE4606E324D57F /* StatusBarMenu.swift in Sources */,
@@ -586,7 +591,6 @@
 				94B9058959C8690A0571C775 /* VercelAPIClient.swift in Sources */,
 				3BCDBB31CD239DA53E3DCE04 /* VercelAPIClientImpl.swift in Sources */,
 				DB7222F279BAE14F6C57BE77 /* VercelBarApp.swift in Sources */,
-				0E6A2B9A44423C54FEDF8D54 /* VercelComponents.swift in Sources */,
 				9416FF69C87E9D8F69FA3E78 /* VercelEndpoints.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -603,8 +607,6 @@
 				BB5E06E80FC82F779D95B294 /* CredentialStoreTests.swift in Sources */,
 				712D425D87298BA4436D56DB /* DebugLogTests.swift in Sources */,
 				E37DC6CA1F937796EA9B88A1 /* ErrorPromptBuilderTests.swift in Sources */,
-				A8231932A59DE6F683B675ED /* GeistColorTests.swift in Sources */,
-				60DA88A378D9D90256DBB53D /* GeistLayoutTests.swift in Sources */,
 				5A2E38CA910D06F9FC6A3FDC /* SparkleUpdateServiceTests.swift in Sources */,
 				763CF1A318C93534FE50B30C /* StatusBarControllerTests.swift in Sources */,
 				0948FC1E1A5D31A7E5814A0B /* UpdateManagerTests.swift in Sources */,
@@ -644,6 +646,7 @@
 			baseConfigurationReference = 858A57344C72FDF789217A19 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = App/Info.plist;
@@ -782,6 +785,7 @@
 			baseConfigurationReference = 858A57344C72FDF789217A19 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = App/Info.plist;
@@ -843,6 +847,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		515A62D32E8256164CCE49E0 /* XCLocalSwiftPackageReference "../naqsh" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../naqsh;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		F0635249508C13F1A1A946AD /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -855,6 +866,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		0AAA15E695EC9014A49D84FF /* NaqshViews */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NaqshViews;
+		};
 		C56084FE06760F92438F2644 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = F0635249508C13F1A1A946AD /* XCRemoteSwiftPackageReference "Sparkle" */;
