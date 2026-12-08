@@ -13,6 +13,8 @@ packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle.git
     from: 2.6.4
+  Naqsh:
+    path: ../naqsh
 
 schemes:
   VercelBar:
@@ -53,6 +55,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.VercelBar
         INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_STYLE: Automatic
     postCompileScripts:
       - name: Strip Extended Attributes
@@ -65,6 +68,8 @@ targets:
     dependencies:
       - package: Sparkle
         product: Sparkle
+      - package: Naqsh
+        product: NaqshViews
   VercelBarTests:
     type: bundle.unit-test
     platform: macOS

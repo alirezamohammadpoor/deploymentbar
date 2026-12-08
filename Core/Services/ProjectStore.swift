@@ -12,6 +12,13 @@ final class ProjectStore: ObservableObject {
   private let authSession = AuthSession.shared
   private var apiClient: VercelAPIClientImpl?
 
+  #if DEBUG
+  /// Screenshot harness only.
+  func setPreviewProjects(_ projects: [Project]) {
+    self.projects = projects
+  }
+  #endif
+
   func configure(apiClient: VercelAPIClientImpl) {
     self.apiClient = apiClient
   }

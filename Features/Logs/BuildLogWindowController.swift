@@ -9,7 +9,7 @@ final class BuildLogWindowController {
 
   private init() {}
 
-  func showLogs(for deployment: Deployment, openURL: @escaping (URL) -> Void) {
+  func showLogs(for deployment: Deployment, openURL: @escaping (URL) -> Void, previewLines: [LogLine]? = nil) {
     // Check if window already exists for this deployment
     if let existingWindow = windows[deployment.id] {
       existingWindow.makeKeyAndOrderFront(nil)
@@ -21,7 +21,9 @@ final class BuildLogWindowController {
     let logView = BuildLogWindow(
       deploymentId: deployment.id,
       projectName: deployment.projectName,
-      openURL: openURL
+      commitSha: deployment.shortCommitSha,
+      openURL: openURL,
+      previewLines: previewLines
     )
 
     // Create the hosting controller
@@ -30,8 +32,8 @@ final class BuildLogWindowController {
     // Create the window
     let window = NSWindow(contentViewController: hostingController)
     window.title = "\(deployment.projectName) — Build Log"
-    window.setContentSize(NSSize(width: 600, height: 500))
-    window.minSize = NSSize(width: 400, height: 300)
+    window.setContentSize(NSSize(width: 640, height: 520))
+    window.minSize = NSSize(width: 480, height: 320)
     window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
     window.isReleasedWhenClosed = false
     window.center()

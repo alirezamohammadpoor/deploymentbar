@@ -1,4 +1,5 @@
 import AppKit
+import NaqshViews
 
 @MainActor
 protocol ApplicationIconTarget: AnyObject {
@@ -24,7 +25,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     applyApplicationIconIfAvailable()
+    NaqshAppearance.applyStored()
     DebugLog.write("AppDelegate did finish launching")
+
+    if SnapshotHarness.isActive {
+      Task { @MainActor in await SnapshotHarness.run() }
+      return
+    }
 
     if !instanceCoordinator.startPrimaryIfPossible() {
       Task { @MainActor in
