@@ -113,6 +113,10 @@ enum SnapshotHarness {
     guard let frameView = window?.contentView?.superview else { return }
     Snapshot.write(view: frameView, to: path)
   }
+  #else
+  /// Release builds have no snapshot harness; isActive is always false there.
+  @MainActor
+  static func run() async {}
   #endif
 }
 
