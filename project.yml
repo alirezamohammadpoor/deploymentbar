@@ -11,7 +11,7 @@ settings:
 
 packages:
   Sparkle:
-    url: https://github.com/sparkle-project/Sparkle.git
+    url: https://github.com/sparkle-project/Sparkle
     from: 2.6.4
   Naqsh:
     path: ../naqsh
@@ -41,8 +41,8 @@ targets:
         ATSApplicationFontsPath: Fonts
         CFBundleName: Deploymentbar
         CFBundleDisplayName: Deploymentbar
-        CFBundleShortVersionString: "1.5.0"
-        CFBundleVersion: "15"
+        CFBundleShortVersionString: "1.6.0"
+        CFBundleVersion: "16"
         LSUIElement: true
         SUFeedURL: https://raw.githubusercontent.com/alirezamohammadpoor/deploymentbar/main/appcast.xml
         SUPublicEDKey: $(SPARKLE_PUBLIC_ED_KEY)
